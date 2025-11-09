@@ -1,0 +1,47 @@
+<!-- top label -->
+<!-- <p>scanner works!</p> -->
+
+<div class="center-wrap">
+  <div class="camera-frame">
+    <div class="camera-pad">
+      <zxing-scanner
+        #scanner
+        [device]="currentDevice"
+        (scanSuccess)="handleScan($event)"
+        (camerasFound)="onCamerasFound($event)"
+        (camerasNotFound)="onCamerasNotFound()"
+        (permissionResponse)="onPermissionResponse($event)">
+      </zxing-scanner>
+    </div>
+  </div>
+</div>
+
+<div class="scanner-actions">
+  <div class="cam-hide">
+    <ng-container *ngIf="hasCamera; else noCamera">
+      <label for="deviceSelect">Camera:</label>
+      <select id="deviceSelect" (change)="selectDeviceByIndex($event)">
+        <option *ngFor="let d of devices; let i = index" [value]="i" [selected]="currentDeviceIndex === i">
+          {{ d.label || ('Camera ' + (i + 1)) }}
+        </option>
+      </select>
+
+      <button (click)="toggleCameraList()">Switch Camera</button>
+    </ng-container>
+
+    <ng-template #noCamera>
+      <button disabled>No camera</button>
+    </ng-template>
+  </div>
+
+  <label class="file-btn">
+    File
+    <input type="file" accept="image/*" (change)="onFilePicked($event)" />
+  </label>
+</div>
+
+<!-- scanned result + send status -->
+<div class="scan-result" *ngIf="lastScanned">
+  <p><b>Scanned:</b> {{ lastScanned }}</p>
+  <p *ngIf="lastSendStatus" [class.error]="lastSendError">{{ lastSendStatus }}</p>
+</div>

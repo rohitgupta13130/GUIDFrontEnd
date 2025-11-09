@@ -1,0 +1,15 @@
+<div *ngIf="guid" style="margin-top: 20px;">
+  <div class="qrcode">
+    <qrcode
+        [qrdata]="guid"
+        [width]="256"
+        [errorCorrectionLevel]="'M'"
+        [elementType]="'canvas'">
+    </qrcode>
+  </div>
+</div>
+<div class="btn">
+  <button (click)="getGuidFromBackend()" style="padding: 10px; margin-top: 10px;">
+    Get GUID QR
+  </button>
+</div>

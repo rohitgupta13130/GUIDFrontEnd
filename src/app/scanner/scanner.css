@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* top tabs (like your screenshot) */
+
+
+
+/* center frame with gradient border and white pad inside */
+.center-wrap {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom: 18px;
+}
+
+.camera-frame {
+  border-radius: 14px;
+  padding: 12px; /* gap between gradient border and white pad */
+  background: conic-gradient(from 180deg, #ff4d4d, #ff9900, #33cc33, #3399ff, #ff4d4d);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  display: inline-block;
+}
+
+/* white background inside, similar to QR white area */
+.camera-pad {
+  background:black;
+  padding: 5px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 260px;
+  box-sizing: border-box;
+}
+
+/* zxing-scanner should fill the pad area and keep its camera aspect */
+zxing-scanner {
+  width: 50vw;
+  height: 30vh;
+  display: block;
+
+  border-radius: 6px;
+  overflow: hidden;
+  background: black;
+}
+
+/* actions under the camera */
+.scanner-actions {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  align-items:center;
+  margin-bottom: 12px;
+  flex-wrap:wrap;
+}
+
+.scanner-actions select,
+.scanner-actions button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.file-btn {
+  position: relative;
+  display:inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  background: #fafafa;
+  color:white;
+  background-color: blueviolet;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.file-btn input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* scanned result */
+.scan-result {
+  text-align:center;
+  margin-top: 8px;
+  word-break: break-all;
+}
+
+.scan-result,.cam-hide{
+   display: none; 
+}
+
+/* responsive tweak */
+@media (max-width: 420px) {
+  .camera-pad { width: 280px; height: 280px; }
+}

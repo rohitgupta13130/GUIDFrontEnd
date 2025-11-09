@@ -1,0 +1,4 @@
+.top-controls{ display:flex; justify-content:center; gap:12px; margin-top:20px; }
+.top-controls button{ padding:10px 18px; border-radius:8px; border:none; cursor:pointer; }
+.top-controls button.active{ background:blueviolet; color:white; }
+.content{ display:flex; justify-content:center; margin-top:18px; }
